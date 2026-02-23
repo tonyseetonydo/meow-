@@ -1,26 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0a0a;
+  --neon: #39ff14;
+  --alert: #ff6b6b;
+  --token: #ffd700;
+  --font-pixel: "Press Start 2P";
+  --font-body: "Trebuchet MS", "Verdana", sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-neon: var(--neon);
+  --color-alert: var(--alert);
+  --color-token: var(--token);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: radial-gradient(circle at top, #101a10 0%, #0a0a0a 40%, #050505 100%);
+  color: #f4f4f5;
+  font-family: var(--font-body), sans-serif;
+  min-height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.pixel-title {
+  font-family: var(--font-pixel), monospace;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.panel {
+  border: 1px solid #2c2c2c;
+  background: rgba(17, 17, 17, 0.95);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(57, 255, 20, 0.08);
+}
+
+.btn-primary,
+.btn-secondary,
+.input,
+.nav-btn {
+  border-radius: 6px;
+  border: 1px solid #2f2f2f;
+  transition: 120ms ease;
+}
+
+.btn-primary {
+  background: #122712;
+  color: var(--neon);
+  padding: 0.5rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  border-color: var(--neon);
+}
+
+.btn-secondary {
+  background: #171717;
+  color: #e4e4e7;
+  padding: 0.5rem;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  color: var(--neon);
+}
+
+.input {
+  width: 100%;
+  background: #111;
+  color: #fff;
+  border-color: #3a3a3a;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.input:focus {
+  outline: 1px solid var(--neon);
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.nav-btn {
+  flex: 1;
+  background: transparent;
+  color: #a1a1aa;
+  padding: 0.4rem 0.25rem;
+}
+
+.nav-btn.active {
+  color: var(--neon);
+  border-color: #1d5a11;
+  background: rgba(57, 255, 20, 0.12);
+}
+
+@keyframes tail-wag {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.5px) translateY(-0.5px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    opacity: 1;
+  }
+  92%,
+  98% {
+    opacity: 0.1;
+  }
+}
+
+.cat-tail {
+  animation: tail-wag 1.1s steps(2) infinite;
+  transform-origin: center;
+}
+
+.cat-eye {
+  animation: blink 3.2s steps(1) infinite;
 }
