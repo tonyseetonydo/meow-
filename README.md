@@ -1,3 +1,5 @@
+For the currently deployed version of this project, visit [https://meow-nine-lemon.vercel.app/](https://meow-nine-lemon.vercel.app/)
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
